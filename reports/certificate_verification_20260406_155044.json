@@ -1,0 +1,68 @@
+{
+  "timestamp": "2026-04-06T15:50:44.135377",
+  "file_path": "C:\\Users\\Dell\\AppData\\Local\\Temp\\tmp1294_7v1.jpg",
+  "gemini_analysis": {
+    "error": "Gemini analysis failed: 404 models/gemini-2.0-flash-exp is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods."
+  },
+  "web_findings": {
+    "org_exists": [],
+    "cert_legitimate": [],
+    "fraud_check": []
+  },
+  "verification": {
+    "verdict": "SUSPICIOUS",
+    "confidence_percentage": 85,
+    "trust_score": 7,
+    "organization_analysis": {
+      "exists": false,
+      "is_recognized": true,
+      "web_confirmation": "Web search completed",
+      "fraud_reports_found": false,
+      "fraud_details": "",
+      "score": 7
+    },
+    "visual_analysis": {
+      "has_required_elements": false,
+      "missing_elements": [
+        "Signature"
+      ],
+      "suspicious_anomalies": [],
+      "design_quality": "professional",
+      "score": 7
+    },
+    "content_analysis": {
+      "text_quality": "professional",
+      "dates_valid": true,
+      "id_format_valid": true,
+      "inconsistencies_found": [],
+      "score": 7
+    },
+    "security_features": {
+      "signature_present": false,
+      "stamp_present": false,
+      "seal_present": false,
+      "qr_code_present": false,
+      "watermark_present": false,
+      "security_score": 6
+    },
+    "red_flags": [],
+    "positive_indicators": [
+      "Certificate structure detected",
+      "Text extracted successfully"
+    ],
+    "detailed_reasoning": "Analysis based on Gemini Vision OCR of Unknown's certificate",
+    "recommendations": [
+      "Verify with issuing organization if needed"
+    ],
+    "verification_checklist": {
+      "organization_verified": false,
+      "signatures_present": false,
+      "official_stamps": false,
+      "dates_consistent": true,
+      "no_fraud_reports": true,
+      "professional_design": true,
+      "security_elements": true,
+      "web_presence_confirmed": true
+    }
+  }
+}

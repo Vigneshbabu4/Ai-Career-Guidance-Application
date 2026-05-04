@@ -1,0 +1,111 @@
+# =========================
+# 🔐 Environment Variables (VERY IMPORTANT)
+# =========================
+.env
+.env.*
+*.env
+!.env.example
+
+# =========================
+# 🟢 Node.js / Frontend
+# =========================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Build folders
+build/
+dist/
+.next/
+out/
+
+# Cache
+.cache/
+*.pack
+
+# =========================
+# 🐍 Python / Backend
+# =========================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv/
+backend/venv/
+backend/.venv/
+
+# Python build files
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# =========================
+# 📦 Database / Logs
+# =========================
+*.log
+*.sqlite3
+*.db
+
+# =========================
+# 🧪 Testing
+# =========================
+coverage/
+__tests__/
+*.test.js
+*.spec.js
+
+# =========================
+# 💻 IDE / Editor
+# =========================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# =========================
+# 🖥️ OS Files
+# =========================
+.DS_Store
+Thumbs.db
+ehthumbs.db
+._*
+.Spotlight-V100
+.Trashes
+
+# =========================
+# 📸 Media (optional)
+# =========================
+# Uncomment if needed
+# *.png
+# *.jpg
+# *.jpeg
+# *.gif
+
+# =========================
+# 🤖 ML Models (if large)
+# =========================
+# *.h5
+# *.pt
+# *.pth
