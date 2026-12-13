@@ -18,4 +18,29 @@ Key Features:
 
 Technology Stack: Python | Streamlit | Google Gemini AI | Pandas | NumPy | Scikit-learn | NLP | SQLite | Plotly
 
+## Streamlit deployment
+
+The login and signup pages require a hosted PostgreSQL database. Streamlit
+Cloud does not provide a PostgreSQL server on `localhost`, so provision a
+managed PostgreSQL database and add its connection details in the app's
+**Settings → Secrets**. The app accepts either a connection URL:
+
+```toml
+DATABASE_URL = "postgresql://USER:PASSWORD@HOST:5432/DATABASE?sslmode=require"
+```
+
+or separate settings:
+
+```toml
+DB_HOST = "your-database-host"
+DB_NAME = "your-database-name"
+DB_USER = "your-database-user"
+DB_PASSWORD = "your-database-password"
+DB_PORT = "5432"
+```
+
+Keep actual credentials in Streamlit secrets, not in this repository. The
+authentication tables are created automatically when the login or signup page
+loads.
+
 Developed by: Vignesh Babu Guthi

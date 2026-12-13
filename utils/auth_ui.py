@@ -31,9 +31,17 @@ def init_auth_state():
         st.session_state.show_auth = True
 
 
+def _ensure_auth_tables():
+    try:
+        init_auth_tables()
+    except RuntimeError as e:
+        st.error(str(e))
+        st.stop()
+
+
 def render_login_page():
     """Render the login page"""
-    init_auth_tables()
+    _ensure_auth_tables()
     
     col1, col2, col3 = st.columns([1, 2, 1])
     
@@ -98,7 +106,7 @@ def render_login_page():
 
 def render_signup_page():
     """Render the signup page"""
-    init_auth_tables()
+    _ensure_auth_tables()
     
     col1, col2, col3 = st.columns([1, 2, 1])
     
