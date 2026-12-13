@@ -38,10 +38,10 @@ password = ":VIgneshbabu%40123@"
 or separate settings:
 
 ```toml
-DB_HOST = "your-database-host"
-DB_NAME = "your-database-name"
-DB_USER = "your-database-user"
-DB_PASSWORD = "your-database-password"
+DB_HOST = "aws-1-ap-northeast-1.pooler.supabase.com"
+DB_NAME = "postgres"
+DB_USER = "postgres.gzuwfbdwpitgezaimxtg"
+DB_PASSWORD = "VIgneshbabu%40123@"
 DB_PORT = "5432"
 ```
 
