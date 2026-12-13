@@ -41,7 +41,7 @@ or separate settings:
 DB_HOST = "aws-1-ap-northeast-1.pooler.supabase.com"
 DB_NAME = "postgres"
 DB_USER = "postgres.gzuwfbdwpitgezaimxtg"
-DB_PASSWORD = "VIgneshbabu%40123@"
+DB_PASSWORD = "vigneshbabu%4046"
 DB_PORT = "5432"
 ```
 
@@ -50,11 +50,11 @@ For Streamlit's connection-section format, use:
 ```toml
 [connections.postgresql]
 dialect = "postgresql"
-host = "your-database-host"
+host = "aws-1-ap-northeast-1.pooler.supabase.com"
 port = 5432
 database = "postgres"
-username = "your-database-user"
-password = "your-database-password"
+username = "postgres.gzuwfbdwpitgezaimxtg"
+password = ":vigneshbabu%4046"
 ```
 
 For this section, enter the database password as-is (not URL-encoded). URL
