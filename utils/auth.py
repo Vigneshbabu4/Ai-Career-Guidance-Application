@@ -31,23 +31,41 @@ def get_postgres_connection():
                 "Check the DATABASE_URL secret and ensure the database is reachable."
             ) from e
 
-    config = {
-        'host': _get_setting('DB_HOST'),
-        'database': _get_setting('DB_NAME'),
-        'user': _get_setting('DB_USER'),
-        'password': _get_setting('DB_PASSWORD'),
-        'port': _get_setting('DB_PORT') or '5432',
-    }
+    try:
+        postgres_secrets = st.secrets.get("connections", {}).get("postgresql", {})
+    except StreamlitSecretNotFoundError:
+        postgres_secrets = {}
+
+    if postgres_secrets:
+        if postgres_secrets.get("dialect", "postgresql") != "postgresql":
+            raise RuntimeError("The configured database connection must use PostgreSQL.")
+        config = {
+            'host': postgres_secrets.get('host'),
+            'database': postgres_secrets.get('database'),
+            'user': postgres_secrets.get('username'),
+            'password': postgres_secrets.get('password'),
+            'port': postgres_secrets.get('port') or '5432',
+            'sslmode': postgres_secrets.get('sslmode') or 'require',
+        }
+    else:
+        config = {
+            'host': _get_setting('DB_HOST'),
+            'database': _get_setting('DB_NAME'),
+            'user': _get_setting('DB_USER'),
+            'password': _get_setting('DB_PASSWORD'),
+            'port': _get_setting('DB_PORT') or '5432',
+        }
+
     missing_settings = [
         name for name, value in config.items()
-        if name != 'port' and not value
+        if name not in ('port', 'sslmode') and not value
     ]
     if missing_settings:
         raise RuntimeError(
             "PostgreSQL is not configured. Add a hosted database connection "
-            "as the DATABASE_URL secret, or set DB_HOST, DB_NAME, DB_USER, "
-            "and DB_PASSWORD in Streamlit secrets. See the deployment section "
-            "in README.md."
+            "as DATABASE_URL or [connections.postgresql] in Streamlit secrets, "
+            "or set DB_HOST, DB_NAME, DB_USER, and DB_PASSWORD. See the "
+            "deployment section in README.md."
         )
 
     try:

@@ -45,6 +45,21 @@ DB_PASSWORD = "VIgneshbabu%40123@"
 DB_PORT = "5432"
 ```
 
+For Streamlit's connection-section format, use:
+
+```toml
+[connections.postgresql]
+dialect = "postgresql"
+host = "your-database-host"
+port = 5432
+database = "postgres"
+username = "your-database-user"
+password = "your-database-password"
+```
+
+For this section, enter the database password as-is (not URL-encoded). URL
+encoding applies only when the password is embedded in `DATABASE_URL`.
+
 Keep actual credentials in Streamlit secrets, not in this repository. The
 authentication tables are created automatically when the login or signup page
 loads.
