@@ -24,7 +24,11 @@ def get_postgres_connection():
 
     if database_url:
         try:
-            return psycopg2.connect(database_url)
+            return psycopg2.connect(
+                database_url,
+                connect_timeout=10,
+                sslmode="require",
+            )
         except psycopg2.Error as e:
             raise RuntimeError(
                 "Could not connect to the configured PostgreSQL database. "
