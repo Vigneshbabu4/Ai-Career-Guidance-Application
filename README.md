@@ -26,7 +26,13 @@ managed PostgreSQL database and add its connection details in the app's
 **Settings → Secrets**. The app accepts either a connection URL:
 
 ```toml
-DATABASE_URL = "postgresql://USER:PASSWORD@HOST:5432/DATABASE?sslmode=require"
+[connections.postgresql]
+dialect = "postgresql"
+host = "aws-1-ap-northeast-1.pooler.supabase.com"
+port = 5432
+database = "postgres"
+username = "postgres.gzuwfbdwpitgezaimxtg"
+password = ":VIgneshbabu%40123@"
 ```
 
 or separate settings:
