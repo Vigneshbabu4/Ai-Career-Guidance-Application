@@ -506,8 +506,8 @@ class ResumeApp:
             st.markdown("""
             <p style='text-align: center;'>
                 Powered by <b>Streamlit</b> and <b>Google Gemini AI</b> | Developed by 
-                <a href="https://www.linkedin.com/in/illuru-taraka-swathi-017a27291 " target="_blank" style='text-decoration: none; color: #FFFFFF'>
-                    <b>I.TARAKA SWATHI</b>
+                <a href="https://www.linkedin.com/in/guthi-vignesh-babu/" target="_blank" style='text-decoration: none; color: #FFFFFF'>
+                    <b>GUTHI.VIGNESH BABU</b>
                 </a>
             </p>
             <p style='text-align: center; font-size: 12px; color: #888888;'>
