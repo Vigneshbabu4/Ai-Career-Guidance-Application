@@ -32,7 +32,7 @@ host = "aws-1-ap-northeast-1.pooler.supabase.com"
 port = 5432
 database = "postgres"
 username = "postgres.gzuwfbdwpitgezaimxtg"
-password = ":VIgneshbabu%40123@"
+password = ":vigneshbabu@46"
 ```
 
 or separate settings:
@@ -41,7 +41,7 @@ or separate settings:
 DB_HOST = "aws-1-ap-northeast-1.pooler.supabase.com"
 DB_NAME = "postgres"
 DB_USER = "postgres.gzuwfbdwpitgezaimxtg"
-DB_PASSWORD = "vigneshbabu%4046"
+DB_PASSWORD = "vigneshbabu@46"
 DB_PORT = "5432"
 ```
 
@@ -54,7 +54,7 @@ host = "aws-1-ap-northeast-1.pooler.supabase.com"
 port = 5432
 database = "postgres"
 username = "postgres.gzuwfbdwpitgezaimxtg"
-password = ":vigneshbabu%4046"
+password = ":vigneshbabu@46"
 ```
 
 For this section, enter the database password as-is (not URL-encoded). URL
