@@ -1,28 +1,62 @@
 import psycopg2
 from psycopg2.extras import RealDictCursor
+import streamlit as st
+from streamlit.errors import StreamlitSecretNotFoundError
 import hashlib
 import os
 from datetime import datetime
 from typing import Optional, Dict, Any, List
 
-# PostgreSQL Configuration
-DB_CONFIG = {
-    'host': os.getenv('DB_HOST', 'localhost'),
-    'database': os.getenv('DB_NAME', 'aihire'),
-    'user': os.getenv('DB_USER', 'postgres'),
-    'password': os.getenv('DB_PASSWORD', '123456789'),
-    'port': os.getenv('DB_PORT', '5432')
-}
+def _get_setting(name: str) -> Optional[str]:
+    """Read a database setting from the environment or Streamlit secrets."""
+    if name in os.environ:
+        return os.environ[name]
+
+    try:
+        return st.secrets.get(name)
+    except StreamlitSecretNotFoundError:
+        return None
 
 
 def get_postgres_connection():
     """Create and return a PostgreSQL database connection"""
+    database_url = _get_setting('DATABASE_URL')
+
+    if database_url:
+        try:
+            return psycopg2.connect(database_url)
+        except psycopg2.Error as e:
+            raise RuntimeError(
+                "Could not connect to the configured PostgreSQL database. "
+                "Check the DATABASE_URL secret and ensure the database is reachable."
+            ) from e
+
+    config = {
+        'host': _get_setting('DB_HOST'),
+        'database': _get_setting('DB_NAME'),
+        'user': _get_setting('DB_USER'),
+        'password': _get_setting('DB_PASSWORD'),
+        'port': _get_setting('DB_PORT') or '5432',
+    }
+    missing_settings = [
+        name for name, value in config.items()
+        if name != 'port' and not value
+    ]
+    if missing_settings:
+        raise RuntimeError(
+            "PostgreSQL is not configured. Add a hosted database connection "
+            "as the DATABASE_URL secret, or set DB_HOST, DB_NAME, DB_USER, "
+            "and DB_PASSWORD in Streamlit secrets. See the deployment section "
+            "in README.md."
+        )
+
     try:
-        conn = psycopg2.connect(**DB_CONFIG)
-        return conn
+        return psycopg2.connect(**config)
     except psycopg2.Error as e:
-        print(f"Error connecting to PostgreSQL: {e}")
-        raise
+        raise RuntimeError(
+            "Could not connect to the configured PostgreSQL database. "
+            "Check the database settings and ensure the database is reachable."
+        ) from e
 
 
 def init_auth_tables():
